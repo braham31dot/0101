@@ -886,6 +886,8 @@
             flex-shrink: 0;
             line-height: 1;
         }
+        .copy-remedy-btn { margin-top: 10px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+        .copy-remedy-btn:focus-visible, #concernSearch:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 
         .send-btn:active:not(:disabled) {
             transform: scale(0.92);
@@ -2994,11 +2996,12 @@ ${t('safetyWarning')}`;
                         </div>
                     </div>
                     
-                    <div class="chat-messages scrollable" id="messagesContainer">
+                    <div class="chat-messages scrollable" id="messagesContainer" aria-live="polite">
                         ${appState.messages.map((msg, idx) => `
                             <div class="message ${msg.role}">
                                 <div class="message-content ${msg.isWarning ? 'warning' : ''}">
                                     ${escapeHtml(renderMessageContent(msg))}
+                                    ${msg.role === 'bot' && msg.type === 'remedy' ? `<div><button type="button" class="copy-remedy-btn" onclick="window.copyRemedy(${idx}, this)">📋 Copy summary</button></div>` : ''}
                                 </div>
                             </div>
                         `).join('')}
@@ -3028,6 +3031,7 @@ ${t('safetyWarning')}`;
                                         
                                         <div class="form-group">
                                             <label for="concern">${t('concern')} <span class="required-indicator">*</span></label>
+                                            <input type="search" id="concernSearch" placeholder="🔎 Search concerns…" aria-label="Search concerns" oninput="window.filterConcerns(this.value)" style="width:100%;margin-bottom:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--input);color:inherit;font:inherit;">
                                             <select id="concern" required>
                                                 <option value="">${t('choose')}</option>
                                                 ${CONCERNS.map((concern) => `<option value="${concern}" ${appState.concern === concern ? 'selected' : ''}>${getConcernLabel(concern)}</option>`).join('')}
@@ -3036,7 +3040,7 @@ ${t('safetyWarning')}`;
                                     </div>
                                     
                                     <div class="send-btn-wrapper">
-                                        <button type="submit" class="send-btn" ${appState.isTyping ? 'disabled' : ''}>
+                                        <button type="submit" class="send-btn" aria-label="Find remedies" title="Find remedies" ${appState.isTyping ? 'disabled' : ''}>
                                             ${appState.isTyping ? '⏳' : '🛎️'}
                                         </button>
                                     </div>
@@ -3143,6 +3147,47 @@ ${t('safetyWarning')}`;
             }
         });
 
+        // Copy a remedy summary (with the disclaimer) to share or save
+        function copyRemedy(index, button) {
+            const msg = appState.messages[index];
+            if (!msg) return;
+            const text = renderMessageContent(msg) + "\n\n" + t('disclaimerText') + " " + t('disclaimerText2');
+            const done = () => {
+                if (button) {
+                    const original = button.textContent;
+                    button.textContent = "✅ Copied";
+                    setTimeout(() => { button.textContent = original; }, 2000);
+                }
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+            } else {
+                fallbackCopy(text, done);
+            }
+        }
+
+        function fallbackCopy(text, done) {
+            const area = document.createElement("textarea");
+            area.value = text;
+            area.style.position = "fixed";
+            area.style.opacity = "0";
+            document.body.appendChild(area);
+            area.select();
+            try { document.execCommand("copy"); done(); } catch (e) { /* clipboard unavailable */ }
+            area.remove();
+        }
+
+        // Filter the concern list as you type
+        function filterConcerns(query) {
+            const select = document.getElementById("concern");
+            if (!select) return;
+            const needle = query.trim().toLowerCase();
+            Array.from(select.options).forEach(option => {
+                if (!option.value) { option.hidden = false; return; }
+                option.hidden = needle !== "" && !option.textContent.toLowerCase().includes(needle);
+            });
+        }
+
         // Expose functions globally
         window.toggleTheme = toggleTheme;
         window.changeColor = changeColor;
@@ -3150,6 +3195,8 @@ ${t('safetyWarning')}`;
         window.toggleLangMenu = toggleLangMenu;
         window.toggleColorMenu = toggleColorMenu;
         window.handleSubmit = handleSubmit;
+        window.copyRemedy = copyRemedy;
+        window.filterConcerns = filterConcerns;
         window.goToChat = goToChat;
         window.goToAbout = goToAbout;
         window.goToPrivacy = goToPrivacy;
