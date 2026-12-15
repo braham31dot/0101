@@ -887,7 +887,7 @@
             line-height: 1;
         }
         .copy-remedy-btn { margin-top: 10px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
-        .copy-remedy-btn:focus-visible, #concernSearch:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+        .copy-remedy-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 
         .send-btn:active:not(:disabled) {
             transform: scale(0.92);
@@ -1035,7 +1035,7 @@
         .msg-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.7rem; }
         .msg-actions button { margin-top: 0; padding: 0.42rem 0.85rem; border-radius: 999px; border: 1px solid var(--border); background: var(--background); color: inherit; font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
         .msg-actions button:active { transform: scale(0.96); }
-        .msg-actions button:focus-visible, .quick-chip:focus-visible, .app-bottom-bar button:focus-visible, .nearby-btn:focus-visible, .nearby-close:focus-visible, .nearby-links a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+        .msg-actions button:focus-visible, .quick-chip:focus-visible, .header-icon-btn:focus-visible, .nearby-btn:focus-visible, .nearby-links a:focus-visible, .mind-chip:focus-visible, .call911-btn:focus-visible, .map-search input:focus-visible, .map-search button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
         .chat-form-wrapper { width: min(calc(100% - 1.3rem), 760px); margin: 0.55rem auto 0.45rem; border: 1px solid var(--border); border-radius: 24px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.10); max-height: 40vh; }
         .chat-form { padding: 0.85rem; box-shadow: none; }
         .form-wrapper { gap: 0.6rem; }
@@ -1046,7 +1046,6 @@
         .quick-chip.active { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; border-color: transparent; }
         label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
         select { padding: 0.65rem 1.8rem 0.65rem 0.8rem; border-radius: 14px; font-size: 0.88rem; background-color: var(--background); }
-        #concernSearch { border-radius: 999px !important; padding: 0.6rem 0.95rem !important; background: var(--background) !important; margin-bottom: 0.45rem !important; }
         .send-btn { width: auto; flex: 1; height: 48px; border-radius: 999px; background: linear-gradient(135deg, var(--primary), var(--secondary)); filter: none; font-size: 0.95rem; font-weight: 700; gap: 0.45rem; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28); }
         .nearby-panel { width: min(calc(100% - 1.3rem), 760px); margin: 0 auto 0.5rem; padding: 1rem; background: var(--card); border: 1px solid var(--border); border-radius: 24px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12); max-height: 48vh; overflow-y: auto; flex-shrink: 0; animation: slideIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
         .nearby-panel[hidden] { display: none; }
@@ -1063,12 +1062,38 @@
         .nearby-links { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.65rem; }
         .nearby-links a { padding: 0.5rem 0.9rem; border-radius: 999px; border: 1px solid var(--border); background: var(--background); color: var(--foreground); text-decoration: none; font-size: 0.82rem; font-weight: 600; }
         .nearby-privacy { font-size: 0.72rem; color: var(--muted); line-height: 1.45; margin-top: 0.7rem; }
-        .app-bottom-bar { width: min(calc(100% - 1.3rem), 760px); margin: 0 auto calc(0.65rem + var(--safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25rem; padding: 0.35rem; background: var(--card); border: 1px solid var(--border); border-radius: 999px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12); flex-shrink: 0; }
-        .app-bottom-bar button { border: none; background: transparent; color: var(--foreground); border-radius: 999px; padding: 0.35rem 0.2rem; cursor: pointer; font: inherit; transition: transform 0.15s ease, background-color 0.2s ease; }
-        .app-bottom-bar button:active { transform: scale(0.94); background: var(--background); }
-        .app-bottom-bar span { display: block; font-size: 1.12rem; line-height: 1.15; }
-        .app-bottom-bar small { display: block; font-size: 0.62rem; font-weight: 600; color: var(--muted); margin-top: 0.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         @media (min-width: 560px) { .form-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; } }
+
+        /* ========== RESTRUCTURE: top 🚨/🧠 buttons, emergency + mind pages ========== */
+        .header-icon-btn { background: rgba(255,255,255,0.25); border: 2px solid rgba(255,255,255,0.4); color: white; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; transition: all 0.2s ease; -webkit-user-select: none; user-select: none; flex-shrink: 0; backdrop-filter: blur(10px); padding: 0; }
+        .header-icon-btn:active { transform: scale(0.92); background: rgba(255,255,255,0.35); }
+        @media (min-width: 768px) { .header-icon-btn { width: 44px; height: 44px; font-size: 1.15rem; } }
+        .chat-form-wrapper { margin-bottom: calc(0.65rem + var(--safe-area-inset-bottom)); }
+        .info-header { border-radius: 0 0 26px 26px; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 130%); }
+        .info-header .lang-menu { flex-shrink: 0; }
+        .page-wrap { width: min(100%, 760px); margin: 0 auto; }
+        .map-search { display: flex; gap: 0.45rem; margin-top: 0.75rem; }
+        .map-search input { flex: 1; min-width: 0; padding: 0.65rem 0.95rem; border-radius: 999px; border: 1px solid var(--border); background: var(--background); color: inherit; font: inherit; font-size: 0.9rem; }
+        .map-search button { flex-shrink: 0; padding: 0.65rem 1.1rem; border: none; border-radius: 999px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; font: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: transform 0.15s ease; }
+        .map-search button:active { transform: scale(0.96); }
+        .call911-bar { position: sticky; bottom: 0; padding: 0.7rem 0 calc(0.4rem + var(--safe-area-inset-bottom)); background: linear-gradient(transparent, var(--background) 35%); }
+        .call911-btn { display: flex; align-items: center; justify-content: center; gap: 0.45rem; width: fit-content; margin: 0 auto; padding: 0.6rem 1.4rem; border-radius: 999px; background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; text-decoration: none; font-weight: 800; font-size: 0.95rem; box-shadow: 0 8px 20px rgba(220, 38, 38, 0.35); transition: transform 0.15s ease; }
+        .call911-btn:active { transform: scale(0.96); }
+        .mind-intro { font-size: 0.92rem; color: var(--muted); line-height: 1.5; margin-bottom: 0.9rem; }
+        .mind-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.55rem; }
+        .mind-chip { padding: 0.85rem 0.7rem; border-radius: 20px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06); transition: transform 0.15s ease; }
+        .mind-chip span { display: block; font-size: 1.5rem; margin-bottom: 0.3rem; }
+        .mind-chip:active { transform: scale(0.96); }
+        .mind-chip.active { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; border-color: transparent; }
+        .mind-advice { margin-top: 1rem; padding: 1rem; background: var(--card); border: 1px solid var(--border); border-radius: 24px; border-top: 3px solid var(--primary); box-shadow: 0 10px 28px rgba(15, 23, 42, 0.10); animation: slideIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .mind-advice h2 { margin-top: 0; }
+        .mind-support { font-size: 0.92rem; line-height: 1.55; margin-bottom: 0.8rem; }
+        .mind-tradition { padding: 0.7rem 0.85rem; border-radius: 16px; background: var(--background); border: 1px solid var(--border); margin-bottom: 0.5rem; }
+        .mind-tradition strong { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); margin-bottom: 0.25rem; }
+        .mind-tradition p { font-size: 0.88rem; line-height: 1.5; margin: 0; white-space: pre-wrap; }
+        .mind-help-note { margin-top: 0.85rem; padding: 0.7rem 0.85rem; border-radius: 16px; background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; font-size: 0.85rem; font-weight: 600; line-height: 1.5; }
+        .mind-help-note a { color: #b91c1c; font-weight: 800; }
+        .mind-disclaimer { font-size: 0.75rem; color: var(--muted); line-height: 1.5; margin-top: 0.8rem; }
     </style>
 </head>
 <body>
@@ -1162,7 +1187,34 @@
                 emergencyNote: "Emergency? Call your local emergency number right away (911 in Canada & the US). Don't wait on an app.",
                 nearbyPrivacy: "Your location is never stored by Remedy Chat. It's only used on your device to build this map; map tiles come from OpenStreetMap, and the links above open external map apps only if you tap them.",
                 privacyNearbyTitle: "Nearby Care & Location",
-                privacyNearbyText: "The Nearby care feature only uses your location if you tap its button and grant permission. Your coordinates are not stored by Remedy Chat; they are used on your device to load an OpenStreetMap view (so OpenStreetMap receives the map area), and external map links only open if you tap them."
+                privacyNearbyText: "The Nearby care feature only uses your location if you tap its button and grant permission. Your coordinates are not stored by Remedy Chat; they are used on your device to load an OpenStreetMap view (so OpenStreetMap receives the map area), and external map links only open if you tap them.",
+                emergencyTitle: "Emergency & Nearby Care",
+                emergencyBtnTitle: "Emergency and nearby care",
+                mindBtnTitle: "Mental health check-in",
+                backToChatTitle: "Back to chat",
+                mapSearchPlaceholder: "Search: hospital, clinic, pharmacy…",
+                mapSearchBtn: "Search",
+                mapSearchHint: "Type what you need, then tap Search — or use your location to see what's around you.",
+                mapSearchReady: "Tap a link below to see results on the map 👇",
+                call911: "Call 911",
+                mindTitle: "Mind Check-In 🧠",
+                mindIntro: "How are you feeling right now? Pick what fits — no judgment, just some gentle traditional guidance.",
+                mindStressed: "Stressed",
+                mindAnxious: "Anxious",
+                mindLowMood: "Low / depressed mood",
+                mindFatigue: "Fatigue",
+                mindSleep: "Can't sleep",
+                mindOverwhelmed: "Overwhelmed",
+                mindSupportStressed: "Stress is your body asking for a pause. Slow down, breathe out longer than you breathe in, and take one small thing at a time. 💚",
+                mindSupportAnxious: "Anxiety can feel loud, but it passes like weather. Ground yourself: name 5 things you see, 4 you hear, 3 you can touch. You're safe in this moment. 💚",
+                mindSupportLowMood: "Low days are heavy, and you don't have to carry them alone. Small steps count — daylight, water, a short walk, one kind message to someone. 💚",
+                mindSupportFatigue: "Tired body, tired mind. Rest is not laziness — it's repair. Be gentle with yourself today. 💚",
+                mindSupportSleep: "A racing mind at night is so common. Dim the lights, park the phone, and let your body wind down slowly. 💚",
+                mindSupportOverwhelmed: "When everything feels like too much, shrink the world: one breath, one sip of water, one tiny next step. That's enough. 💚",
+                mindGuidanceTitle: "Gentle traditional guidance",
+                mindHelpNote: "If this feeling sticks around, gets heavier, or starts affecting your daily life, please talk to a doctor, therapist, or someone you trust. Asking for help is strength, not weakness.",
+                mindCrisisNote: "If you ever feel unsafe or like you might hurt yourself, please call your local emergency number right away (911 in Canada & the US) or go to the nearest emergency department. You matter."
+
             },
             ar: {
                 welcomeTitle: "دردشة الأعشاب",
@@ -1174,7 +1226,7 @@
                 notMedicalAdvice: "⚕️ ليس نصيحة طبية",
                 notMedicalAdviceDesc: "استشر متخصصي الرعاية الصحية دائماً للتشخيص والعلاج.",
                 aboutBtn: "معلومات عنا",
-                findRemedies: "ابحث عن العلاجات", showMore: "عرض المزيد", showLess: "عرض أقل", homeBtn: "الرئيسية", nearbyCare: "رعاية قريبة", useMyLocation: "استخدم موقعي", emergencyNote: "حالة طارئة؟ اتصل برقم الطوارئ المحلي فوراً (911 في كندا والولايات المتحدة).",
+                findRemedies: "ابحث عن العلاجات", showMore: "عرض المزيد", showLess: "عرض أقل", homeBtn: "الرئيسية", nearbyCare: "رعاية قريبة", useMyLocation: "استخدم موقعي", emergencyNote: "حالة طارئة؟ اتصل برقم الطوارئ المحلي فوراً (911 في كندا والولايات المتحدة).", emergencyTitle: "الطوارئ والرعاية القريبة", emergencyBtnTitle: "الطوارئ والرعاية القريبة", mindBtnTitle: "الصحة النفسية", backToChatTitle: "عودة إلى الدردشة", mapSearchPlaceholder: "ابحث: مستشفى، عيادة، صيدلية…", mapSearchBtn: "بحث", mapSearchHint: "اكتب ما تحتاجه ثم اضغط بحث — أو استخدم موقعك لترى ما حولك.", mapSearchReady: "اضغط رابطاً بالأسفل لرؤية النتائج على الخريطة 👇", call911: "اتصل بـ 911", mindTitle: "فحص الذهن 🧠", mindIntro: "كيف تشعر الآن؟ اختر ما يناسبك — بدون أحكام، فقط إرشادات تقليدية لطيفة.", mindStressed: "متوتر", mindAnxious: "قلق", mindLowMood: "مزاج منخفض / اكتئاب", mindFatigue: "إرهاق", mindSleep: "لا أستطيع النوم", mindOverwhelmed: "مُرهق نفسياً", mindSupportStressed: "التوتر هو جسمك يطلب استراحة. خذ نفساً بطيئاً، وخطوة صغيرة في كل مرة. 💚", mindSupportAnxious: "القلق يمر مثل الطقس. سمِّ 5 أشياء تراها، 4 تسمعها، 3 تلمسها. أنت آمن الآن. 💚", mindSupportLowMood: "الأيام الثقيلة لا يجب أن تحملها وحدك. خطوات صغيرة تكفي — ضوء النهار، ماء، مشي قصير. 💚", mindSupportFatigue: "الراحة ليست كسلاً — إنها إصلاح. كن لطيفاً مع نفسك اليوم. 💚", mindSupportSleep: "العقل المشغول ليلاً أمر شائع. خفف الأضواء واترك الهاتف ودع جسمك يهدأ. 💚", mindSupportOverwhelmed: "عندما يبدو كل شيء كثيراً، صغّر العالم: نفس واحد، رشفة ماء، خطوة صغيرة. هذا يكفي. 💚", mindGuidanceTitle: "إرشادات تقليدية لطيفة", mindHelpNote: "إذا استمر هذا الشعور أو ازداد ثقلاً أو أثّر على حياتك اليومية، تحدث مع طبيب أو معالج أو شخص تثق به. طلب المساعدة قوة.", mindCrisisNote: "إذا شعرت يوماً أنك غير آمن أو قد تؤذي نفسك، اتصل برقم الطوارئ المحلي فوراً (911 في كندا والولايات المتحدة) أو اذهب لأقرب طوارئ. أنت مهم.",
                 privacyBtn: "الخصوصية",
                 getStarted: "ابدأ الآن →",
                 tradition: "التقليد",
@@ -1233,7 +1285,7 @@
                 notMedicalAdvice: "⚕️ Pas un conseil médical",
                 notMedicalAdviceDesc: "Consultez toujours les professionnels de santé pour le diagnostic et le traitement.",
                 aboutBtn: "À propos",
-                findRemedies: "Trouver des remèdes", showMore: "Voir plus", showLess: "Voir moins", homeBtn: "Accueil", nearbyCare: "Soins à proximité", useMyLocation: "Utiliser ma position", emergencyNote: "Urgence ? Appelez immédiatement votre numéro d'urgence local (911 au Canada et aux États-Unis).",
+                findRemedies: "Trouver des remèdes", showMore: "Voir plus", showLess: "Voir moins", homeBtn: "Accueil", nearbyCare: "Soins à proximité", useMyLocation: "Utiliser ma position", emergencyNote: "Urgence ? Appelez immédiatement votre numéro d'urgence local (911 au Canada et aux États-Unis).", emergencyTitle: "Urgence et soins à proximité", emergencyBtnTitle: "Urgence et soins à proximité", mindBtnTitle: "Santé mentale", backToChatTitle: "Retour au chat", mapSearchPlaceholder: "Rechercher : hôpital, clinique, pharmacie…", mapSearchBtn: "Rechercher", mapSearchHint: "Écris ce qu'il te faut, puis touche Rechercher — ou utilise ta position pour voir autour de toi.", mapSearchReady: "Touche un lien ci-dessous pour voir les résultats sur la carte 👇", call911: "Appeler le 911", mindTitle: "Check-in mental 🧠", mindIntro: "Comment te sens-tu en ce moment ? Choisis ce qui te ressemble — sans jugement, juste des conseils traditionnels doux.", mindStressed: "Stressé", mindAnxious: "Anxieux", mindLowMood: "Moral bas / déprimé", mindFatigue: "Fatigue", mindSleep: "Je n'arrive pas à dormir", mindOverwhelmed: "Débordé", mindSupportStressed: "Le stress, c'est ton corps qui demande une pause. Respire lentement, une petite chose à la fois. 💚", mindSupportAnxious: "L'anxiété passe comme la météo. Nomme 5 choses que tu vois, 4 que tu entends, 3 que tu touches. Tu es en sécurité. 💚", mindSupportLowMood: "Les jours lourds ne se portent pas seul. Petits pas : lumière du jour, eau, courte marche. 💚", mindSupportFatigue: "Le repos n'est pas de la paresse — c'est de la réparation. Sois doux avec toi aujourd'hui. 💚", mindSupportSleep: "L'esprit qui tourne la nuit, c'est fréquent. Baisse les lumières, pose le téléphone, laisse ton corps ralentir. 💚", mindSupportOverwhelmed: "Quand tout semble trop, réduis le monde : une respiration, une gorgée d'eau, un petit pas. C'est assez. 💚", mindGuidanceTitle: "Conseils traditionnels doux", mindHelpNote: "Si ce sentiment persiste, s'alourdit ou affecte ton quotidien, parle à un médecin, un thérapeute ou une personne de confiance. Demander de l'aide, c'est une force.", mindCrisisNote: "Si tu te sens en danger ou que tu pourrais te faire du mal, appelle immédiatement ton numéro d'urgence local (911 au Canada et aux États-Unis) ou va aux urgences les plus proches. Tu comptes.",
                 privacyBtn: "Confidentialité",
                 getStarted: "Commencer →",
                 tradition: "Tradition",
@@ -1292,7 +1344,7 @@
                 notMedicalAdvice: "⚕️ No es consejo médico",
                 notMedicalAdviceDesc: "Siempre consulta con profesionales de la salud para diagnóstico y tratamiento.",
                 aboutBtn: "Acerca de",
-                findRemedies: "Buscar remedios", showMore: "Ver más", showLess: "Ver menos", homeBtn: "Inicio", nearbyCare: "Atención cercana", useMyLocation: "Usar mi ubicación", emergencyNote: "¿Emergencia? Llama de inmediato a tu número de emergencia local (911 en Canadá y EE. UU.).",
+                findRemedies: "Buscar remedios", showMore: "Ver más", showLess: "Ver menos", homeBtn: "Inicio", nearbyCare: "Atención cercana", useMyLocation: "Usar mi ubicación", emergencyNote: "¿Emergencia? Llama de inmediato a tu número de emergencia local (911 en Canadá y EE. UU.).", emergencyTitle: "Emergencia y atención cercana", emergencyBtnTitle: "Emergencia y atención cercana", mindBtnTitle: "Salud mental", backToChatTitle: "Volver al chat", mapSearchPlaceholder: "Buscar: hospital, clínica, farmacia…", mapSearchBtn: "Buscar", mapSearchHint: "Escribe lo que necesitas y toca Buscar — o usa tu ubicación para ver lo que hay cerca.", mapSearchReady: "Toca un enlace abajo para ver resultados en el mapa 👇", call911: "Llamar al 911", mindTitle: "Chequeo mental 🧠", mindIntro: "¿Cómo te sientes ahora? Elige lo que encaje — sin juicios, solo guía tradicional suave.", mindStressed: "Estresado", mindAnxious: "Ansioso", mindLowMood: "Ánimo bajo / deprimido", mindFatigue: "Fatiga", mindSleep: "No puedo dormir", mindOverwhelmed: "Abrumado", mindSupportStressed: "El estrés es tu cuerpo pidiendo una pausa. Respira despacio, una cosa pequeña a la vez. 💚", mindSupportAnxious: "La ansiedad pasa como el clima. Nombra 5 cosas que ves, 4 que oyes, 3 que tocas. Estás a salvo. 💚", mindSupportLowMood: "Los días pesados no se cargan solo. Pasos pequeños: luz del día, agua, una caminata corta. 💚", mindSupportFatigue: "Descansar no es pereza — es reparación. Sé amable contigo hoy. 💚", mindSupportSleep: "La mente acelerada de noche es común. Baja las luces, deja el teléfono y deja que tu cuerpo se calme. 💚", mindSupportOverwhelmed: "Cuando todo parece demasiado, achica el mundo: una respiración, un sorbo de agua, un paso pequeño. Es suficiente. 💚", mindGuidanceTitle: "Guía tradicional suave", mindHelpNote: "Si este sentimiento persiste, se hace más pesado o afecta tu vida diaria, habla con un médico, terapeuta o alguien de confianza. Pedir ayuda es fortaleza.", mindCrisisNote: "Si alguna vez te sientes inseguro o podrías hacerte daño, llama de inmediato a tu número de emergencia local (911 en Canadá y EE. UU.) o ve a urgencias más cercanas. Tú importas.",
                 privacyBtn: "Privacidad",
                 getStarted: "Comenzar →",
                 tradition: "Tradición",
@@ -2832,7 +2884,10 @@ ${t('safetyWarning')}`;
             messages: [],
             isTyping: false,
             langMenuOpen: false,
-            colorMenuOpen: false
+            colorMenuOpen: false,
+            mentalState: "",
+            nearbyCoords: null,
+            nearbyQuery: "hospital"
         };
 
         // ============================================
@@ -2859,6 +2914,30 @@ ${t('safetyWarning')}`;
 
         function goToPrivacy() {
             currentPage = 'privacy';
+            renderApp();
+        }
+
+        function goToEmergency() {
+            currentPage = 'emergency';
+            appState.langMenuOpen = false;
+            appState.colorMenuOpen = false;
+            renderApp();
+        }
+
+        function goToMind() {
+            currentPage = 'mind';
+            appState.langMenuOpen = false;
+            appState.colorMenuOpen = false;
+            renderApp();
+        }
+
+        // Back to chat without wiping the conversation
+        function backToChat() {
+            currentPage = 'chat';
+            appState.loading = false;
+            if (!appState.messages.length) {
+                appState.messages = [{ id: "init", role: "bot", type: "welcome" }];
+            }
             renderApp();
         }
 
@@ -2916,7 +2995,6 @@ ${t('safetyWarning')}`;
                         <div class="welcome-buttons">
                             <button class="welcome-btn" onclick="window.goToAbout()">${t('aboutBtn')}</button>
                             <button class="welcome-btn" onclick="window.goToPrivacy()">${t('privacyBtn')}</button>
-                            <button class="welcome-btn" onclick="window.goToNearby()">📍 ${t('nearbyCare')}</button>
                         </div>
 
                         <button class="welcome-main-btn" onclick="window.goToChat()">
@@ -3014,6 +3092,96 @@ ${t('safetyWarning')}`;
                 return;
             }
 
+
+            if (currentPage === 'emergency') {
+                root.innerHTML = `
+                    <div class="info-page">
+                        <div class="info-header">
+                            <button class="back-btn" onclick="window.backToChat()" title="${t('backToChatTitle')}">←</button>
+                            <h1>🚨 ${t('emergencyTitle')}</h1>
+                            <div style="width:40px;flex-shrink:0;"></div>
+                        </div>
+                        <div class="info-content scrollable">
+                            <div class="page-wrap">
+                                <p class="nearby-desc">${t('nearbyCareDesc')}</p>
+                                <p class="emergency-note">🚨 ${t('emergencyNote')}</p>
+                                <div class="map-search">
+                                    <input type="search" id="mapSearch" placeholder="🔎 ${t('mapSearchPlaceholder')}" aria-label="${t('mapSearchPlaceholder')}" value="${escapeHtml(appState.nearbyQuery)}" onkeydown="if(event.key==='Enter'){event.preventDefault();window.searchNearby();}">
+                                    <button type="button" onclick="window.searchNearby()">${t('mapSearchBtn')}</button>
+                                </div>
+                                <p class="nearby-status">${t('mapSearchHint')}</p>
+                                <button type="button" class="nearby-btn" onclick="window.findNearbyCare(this)">📍 ${t('useMyLocation')}</button>
+                                <p id="nearbyStatus" class="nearby-status" role="status"></p>
+                                <div id="nearbyMap" class="nearby-map"></div>
+                                <div id="nearbyLinks" class="nearby-links"></div>
+                                <p class="nearby-privacy">🔒 ${t('nearbyPrivacy')}</p>
+                                <div class="call911-bar">
+                                    <a class="call911-btn" href="tel:911">📞 ${t('call911')}</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                if (appState.nearbyCoords) {
+                    renderNearbyMap(appState.nearbyCoords.lat, appState.nearbyCoords.lon);
+                }
+                return;
+            }
+
+            if (currentPage === 'mind') {
+                const MENTAL_STATES = [
+                    ['stressed', '😮‍💨', 'mindStressed', 'stress', 'mindSupportStressed'],
+                    ['anxious', '🫧', 'mindAnxious', 'anxiety', 'mindSupportAnxious'],
+                    ['lowMood', '🌧️', 'mindLowMood', 'anxiety', 'mindSupportLowMood'],
+                    ['fatigue', '🔋', 'mindFatigue', 'fatigue', 'mindSupportFatigue'],
+                    ['sleep', '😴', 'mindSleep', 'sleep', 'mindSupportSleep'],
+                    ['overwhelmed', '🌊', 'mindOverwhelmed', 'stress', 'mindSupportOverwhelmed']
+                ];
+                const selected = MENTAL_STATES.find(([key]) => key === appState.mentalState);
+                root.innerHTML = `
+                    <div class="info-page">
+                        <div class="info-header">
+                            <button class="back-btn" onclick="window.backToChat()" title="${t('backToChatTitle')}">←</button>
+                            <h1>${t('mindTitle')}</h1>
+                            <div class="lang-menu">
+                                <button class="lang-btn" onclick="window.toggleLangMenu()" title="${t('changeLanguageTitle')}">
+                                    ${currentLanguage.toUpperCase()}
+                                </button>
+                                <div class="lang-dropdown ${appState.langMenuOpen ? 'active' : ''}">
+                                    ${LANGUAGE_OPTIONS.map(({ code, label }) => `
+                                        <button class="lang-option ${currentLanguage === code ? 'selected' : ''}" onclick="window.changeLanguage('${code}')">${label}</button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="info-content scrollable">
+                            <div class="page-wrap">
+                                <p class="mind-intro">${t('mindIntro')}</p>
+                                <div class="mind-grid">
+                                    ${MENTAL_STATES.map(([key, emoji, labelKey]) => `
+                                        <button type="button" class="mind-chip ${appState.mentalState === key ? 'active' : ''}" onclick="window.selectMentalState('${key}')" aria-pressed="${appState.mentalState === key}"><span>${emoji}</span>${t(labelKey)}</button>
+                                    `).join('')}
+                                </div>
+                                ${selected ? `
+                                <div class="mind-advice">
+                                    <h2>${selected[1]} ${t(selected[2])}</h2>
+                                    <p class="mind-support">${t(selected[4])}</p>
+                                    <h2>${t('mindGuidanceTitle')}</h2>
+                                    ${TRADITIONS.map((tradition) => {
+                                        const advice = getTranslatedRemedy(currentLanguage, tradition, selected[3]) || remedies[tradition]?.[selected[3]];
+                                        return advice ? `<div class="mind-tradition"><strong>🌿 ${escapeHtml(getTraditionLabel(tradition))}</strong><p>${escapeHtml(advice)}</p></div>` : '';
+                                    }).join('')}
+                                    <p class="mind-help-note">💚 ${t('mindHelpNote')}</p>
+                                    <p class="mind-help-note">🚨 ${t('mindCrisisNote')} <a href="tel:911">📞 ${t('call911')}</a></p>
+                                    <p class="mind-disclaimer">${t('safetyWarning')}<br>${t('disclaimerText')} ${t('disclaimerText2')}</p>
+                                </div>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
             // CHAT PAGE
             if (appState.loading) {
                 root.innerHTML = `
@@ -3070,6 +3238,14 @@ ${t('safetyWarning')}`;
                             <button class="theme-toggle" onclick="window.toggleTheme()" title="${t('toggleThemeTitle')}">
                                 ${themeIcon}
                             </button>
+
+                            <button class="header-icon-btn" onclick="window.goToMind()" title="${t('mindBtnTitle')}" aria-label="${t('mindBtnTitle')}">
+                                🧠
+                            </button>
+
+                            <button class="header-icon-btn" onclick="window.goToEmergency()" title="${t('emergencyBtnTitle')}" aria-label="${t('emergencyBtnTitle')}">
+                                🚨
+                            </button>
                         </div>
                     </div>
                     
@@ -3116,7 +3292,6 @@ ${t('safetyWarning')}`;
                                         
                                         <div class="form-group">
                                             <label for="concern">${t('concern')} <span class="required-indicator">*</span></label>
-                                            <input type="search" id="concernSearch" placeholder="🔎 Search concerns…" aria-label="Search concerns" oninput="window.filterConcerns(this.value)" style="width:100%;margin-bottom:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--input);color:inherit;font:inherit;">
                                             <select id="concern" required>
                                                 <option value="">${t('choose')}</option>
                                                 ${CONCERNS.map((concern) => `<option value="${concern}" ${appState.concern === concern ? 'selected' : ''}>${getConcernLabel(concern)}</option>`).join('')}
@@ -3134,26 +3309,6 @@ ${t('safetyWarning')}`;
                         </div>
                     </div>
 
-                    <section id="nearbyPanel" class="nearby-panel" hidden aria-label="${t('nearbyCare')}">
-                        <div class="nearby-head">
-                            <h2>📍 ${t('nearbyCare')}</h2>
-                            <button type="button" class="nearby-close" onclick="window.toggleNearby(false)" aria-label="Close">✕</button>
-                        </div>
-                        <p class="nearby-desc">${t('nearbyCareDesc')}</p>
-                        <p class="emergency-note">🚨 ${t('emergencyNote')}</p>
-                        <button type="button" class="nearby-btn" onclick="window.findNearbyCare(this)">📍 ${t('useMyLocation')}</button>
-                        <p id="nearbyStatus" class="nearby-status" role="status"></p>
-                        <div id="nearbyMap" class="nearby-map"></div>
-                        <div id="nearbyLinks" class="nearby-links"></div>
-                        <p class="nearby-privacy">🔒 ${t('nearbyPrivacy')}</p>
-                    </section>
-
-                    <nav class="app-bottom-bar" aria-label="App">
-                        <button type="button" onclick="window.goToWelcome()"><span>🏠</span><small>${t('homeBtn')}</small></button>
-                        <button type="button" onclick="window.toggleNearby(true)"><span>📍</span><small>${t('nearbyCare')}</small></button>
-                        <button type="button" onclick="window.goToAbout()"><span>💚</span><small>${t('aboutBtn')}</small></button>
-                        <button type="button" onclick="window.goToPrivacy()"><span>🔒</span><small>${t('privacyBtn')}</small></button>
-                    </nav>
                 </div>
             `;
             
@@ -3283,18 +3438,6 @@ ${t('safetyWarning')}`;
             area.remove();
         }
 
-        // Filter the concern list as you type
-        function filterConcerns(query) {
-            const select = document.getElementById("concern");
-            if (!select) return;
-            const needle = query.trim().toLowerCase();
-            Array.from(select.options).forEach(option => {
-                if (!option.value) { option.hidden = false; return; }
-                option.hidden = needle !== "" && !option.textContent.toLowerCase().includes(needle);
-            });
-        }
-
-
         // Expand/collapse a long remedy card in place (no re-render, no scroll jump)
         function toggleRemedy(button) {
             const card = button.closest('.message-content');
@@ -3315,26 +3458,58 @@ ${t('safetyWarning')}`;
             if (tradition && !appState.tradition) tradition.focus();
         }
 
-        function goToNearby() {
-            goToChat();
-            setTimeout(() => toggleNearby(true), 60);
+        function selectMentalState(state) {
+            appState.mentalState = appState.mentalState === state ? "" : state;
+            renderApp();
         }
 
-        function toggleNearby(open) {
-            const panel = document.getElementById('nearbyPanel');
-            if (!panel) return;
-            panel.hidden = !open;
-            if (open) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        // Emergency page map search: typing e.g. "hospital" builds map links
+        // for that search (centred on the user if location was already shared).
+        function searchNearby() {
+            const input = document.getElementById('mapSearch');
+            const query = (input && input.value.trim()) || 'hospital';
+            appState.nearbyQuery = query;
+            updateNearbyLinks(query);
+            const status = document.getElementById('nearbyStatus');
+            if (status) status.textContent = t('mapSearchReady');
+        }
+
+        function updateNearbyLinks(query) {
+            const linksBox = document.getElementById('nearbyLinks');
+            if (!linksBox) return;
+            const q = encodeURIComponent(query);
+            const coords = appState.nearbyCoords;
+            const google = coords
+                ? 'https://www.google.com/maps/search/' + q + '/@' + coords.lat + ',' + coords.lon + ',14z'
+                : 'https://www.google.com/maps/search/' + q;
+            const apple = coords
+                ? 'https://maps.apple.com/?q=' + q + '&ll=' + coords.lat + ',' + coords.lon
+                : 'https://maps.apple.com/?q=' + q;
+            const osm = coords
+                ? 'https://www.openstreetmap.org/search?query=' + encodeURIComponent(query + ' near ' + coords.lat + ',' + coords.lon)
+                : 'https://www.openstreetmap.org/search?query=' + q;
+            linksBox.innerHTML =
+                '<a target="_blank" rel="noopener" href="' + google + '">🗺️ ' + t('openGoogleMaps') + '</a>' +
+                '<a target="_blank" rel="noopener" href="' + apple + '">🍎 ' + t('openAppleMaps') + '</a>' +
+                '<a target="_blank" rel="noopener" href="' + osm + '">🌍 ' + t('openOsm') + '</a>';
+        }
+
+        function renderNearbyMap(lat, lon) {
+            const mapBox = document.getElementById('nearbyMap');
+            if (!mapBox) return;
+            const dLat = 0.045, dLon = 0.06;
+            const bbox = [lon - dLon, lat - dLat, lon + dLon, lat + dLat].join(',');
+            const embed = 'https://www.openstreetmap.org/export/embed.html?bbox=' + encodeURIComponent(bbox) + '&layer=mapnik&marker=' + lat + ',' + lon;
+            mapBox.innerHTML = '<iframe title="Map of nearby care" loading="lazy" src="' + embed + '"></iframe>';
+            updateNearbyLinks(appState.nearbyQuery || 'hospital');
         }
 
         // Nearby care: location is requested ONLY on tap, never stored.
-        // Coordinates are used on-device to build an OpenStreetMap embed and
-        // external map links that open only if the user taps them.
+        // Coordinates stay in memory for this session only, used on-device to
+        // build an OpenStreetMap embed and external map links opened on tap.
         function findNearbyCare(button) {
             const status = document.getElementById('nearbyStatus');
-            const mapBox = document.getElementById('nearbyMap');
-            const linksBox = document.getElementById('nearbyLinks');
-            if (!status || !mapBox || !linksBox) return;
+            if (!status) return;
             if (!navigator.geolocation) {
                 status.textContent = t('locationUnavailable');
                 return;
@@ -3344,16 +3519,8 @@ ${t('safetyWarning')}`;
             navigator.geolocation.getCurrentPosition(
                 (pos) => {
                     if (button) button.disabled = false;
-                    const lat = pos.coords.latitude;
-                    const lon = pos.coords.longitude;
-                    const dLat = 0.045, dLon = 0.06;
-                    const bbox = [lon - dLon, lat - dLat, lon + dLon, lat + dLat].join(',');
-                    const embed = 'https://www.openstreetmap.org/export/embed.html?bbox=' + encodeURIComponent(bbox) + '&layer=mapnik&marker=' + lat + ',' + lon;
-                    mapBox.innerHTML = '<iframe title="Map of nearby care" loading="lazy" src="' + embed + '"></iframe>';
-                    linksBox.innerHTML =
-                        '<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/hospital/@' + lat + ',' + lon + ',14z">🗺️ ' + t('openGoogleMaps') + '</a>' +
-                        '<a target="_blank" rel="noopener" href="https://maps.apple.com/?q=hospital&ll=' + lat + ',' + lon + '">🍎 ' + t('openAppleMaps') + '</a>' +
-                        '<a target="_blank" rel="noopener" href="https://www.openstreetmap.org/search?query=' + encodeURIComponent('hospital near ' + lat + ',' + lon) + '">🌍 ' + t('openOsm') + '</a>';
+                    appState.nearbyCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+                    renderNearbyMap(appState.nearbyCoords.lat, appState.nearbyCoords.lon);
                     status.textContent = t('nearbyReady');
                 },
                 (err) => {
@@ -3372,15 +3539,17 @@ ${t('safetyWarning')}`;
         window.toggleColorMenu = toggleColorMenu;
         window.handleSubmit = handleSubmit;
         window.copyRemedy = copyRemedy;
-        window.filterConcerns = filterConcerns;
         window.goToChat = goToChat;
         window.goToAbout = goToAbout;
         window.goToPrivacy = goToPrivacy;
         window.goToWelcome = goToWelcome;
         window.toggleRemedy = toggleRemedy;
         window.quickConcern = quickConcern;
-        window.goToNearby = goToNearby;
-        window.toggleNearby = toggleNearby;
+        window.goToEmergency = goToEmergency;
+        window.goToMind = goToMind;
+        window.backToChat = backToChat;
+        window.selectMentalState = selectMentalState;
+        window.searchNearby = searchNearby;
         window.findNearbyCare = findNearbyCare;
     </script>
 </body>
