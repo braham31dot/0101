@@ -1019,6 +1019,56 @@
                 transition-duration: 0.01ms !important;
             }
         }
+
+        /* ========== GEN Z REFRESH: compact cards + app bottom bar ========== */
+        .chat-header { border-radius: 0 0 26px 26px; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 130%); }
+        .welcome-section { border-radius: 22px; padding: 1.1rem; }
+        .welcome-btn { border-radius: 999px; backdrop-filter: blur(8px); }
+        .welcome-footer { font-size: 0.72rem; opacity: 0.85; line-height: 1.45; max-width: 420px; margin: 0.9rem auto 0; }
+        .chat-messages { width: min(100%, 760px); margin: 0 auto; padding: 0.85rem 0.75rem; gap: 0.65rem; min-height: 0; }
+        .message-content { max-width: min(92%, 560px); padding: 0.8rem 0.95rem; border-radius: 20px; line-height: 1.5; font-size: 0.9rem; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); }
+        .message.bot .message-content { border-radius: 20px 20px 20px 6px; border-top: 3px solid var(--primary); }
+        .message.user .message-content { background: linear-gradient(135deg, var(--primary), var(--secondary)); filter: none; border-radius: 20px 20px 6px 20px; }
+        .remedy-chip { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.22rem 0.65rem; margin-bottom: 0.55rem; border-radius: 999px; background: var(--background); border: 1px solid var(--border); color: var(--primary); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em; }
+        .msg-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+        .msg-text.collapsed { max-height: 10.2em; overflow: hidden; -webkit-mask-image: linear-gradient(black 70%, transparent); mask-image: linear-gradient(black 70%, transparent); }
+        .msg-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.7rem; }
+        .msg-actions button { margin-top: 0; padding: 0.42rem 0.85rem; border-radius: 999px; border: 1px solid var(--border); background: var(--background); color: inherit; font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+        .msg-actions button:active { transform: scale(0.96); }
+        .msg-actions button:focus-visible, .quick-chip:focus-visible, .app-bottom-bar button:focus-visible, .nearby-btn:focus-visible, .nearby-close:focus-visible, .nearby-links a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+        .chat-form-wrapper { width: min(calc(100% - 1.3rem), 760px); margin: 0.55rem auto 0.45rem; border: 1px solid var(--border); border-radius: 24px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.10); max-height: 40vh; }
+        .chat-form { padding: 0.85rem; box-shadow: none; }
+        .form-wrapper { gap: 0.6rem; }
+        .quick-chips { display: flex; gap: 0.45rem; overflow-x: auto; padding-bottom: 0.15rem; scrollbar-width: none; }
+        .quick-chips::-webkit-scrollbar { display: none; }
+        .quick-chip { flex-shrink: 0; padding: 0.42rem 0.85rem; border-radius: 999px; border: 1px solid var(--border); background: var(--background); color: var(--foreground); font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: transform 0.15s ease; }
+        .quick-chip:active { transform: scale(0.95); }
+        .quick-chip.active { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; border-color: transparent; }
+        label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+        select { padding: 0.65rem 1.8rem 0.65rem 0.8rem; border-radius: 14px; font-size: 0.88rem; background-color: var(--background); }
+        #concernSearch { border-radius: 999px !important; padding: 0.6rem 0.95rem !important; background: var(--background) !important; margin-bottom: 0.45rem !important; }
+        .send-btn { width: auto; flex: 1; height: 48px; border-radius: 999px; background: linear-gradient(135deg, var(--primary), var(--secondary)); filter: none; font-size: 0.95rem; font-weight: 700; gap: 0.45rem; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28); }
+        .nearby-panel { width: min(calc(100% - 1.3rem), 760px); margin: 0 auto 0.5rem; padding: 1rem; background: var(--card); border: 1px solid var(--border); border-radius: 24px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12); max-height: 48vh; overflow-y: auto; flex-shrink: 0; animation: slideIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .nearby-panel[hidden] { display: none; }
+        .nearby-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+        .nearby-head h2 { font-size: 1.05rem; letter-spacing: -0.02em; }
+        .nearby-close { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--background); color: inherit; cursor: pointer; font-size: 0.9rem; flex-shrink: 0; }
+        .nearby-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.45; margin-top: 0.35rem; }
+        .emergency-note { margin-top: 0.65rem; padding: 0.6rem 0.8rem; border-radius: 14px; background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; font-size: 0.82rem; font-weight: 600; line-height: 1.4; }
+        .nearby-btn { width: 100%; margin-top: 0.75rem; padding: 0.8rem 1rem; border: none; border-radius: 999px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; font: inherit; font-weight: 700; font-size: 0.92rem; cursor: pointer; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28); transition: transform 0.15s ease; }
+        .nearby-btn:active:not(:disabled) { transform: scale(0.97); }
+        .nearby-btn:disabled { opacity: 0.6; cursor: wait; }
+        .nearby-status { font-size: 0.82rem; color: var(--muted); margin-top: 0.55rem; line-height: 1.4; }
+        .nearby-map iframe { width: 100%; height: 240px; border: 0; border-radius: 18px; margin-top: 0.7rem; display: block; }
+        .nearby-links { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.65rem; }
+        .nearby-links a { padding: 0.5rem 0.9rem; border-radius: 999px; border: 1px solid var(--border); background: var(--background); color: var(--foreground); text-decoration: none; font-size: 0.82rem; font-weight: 600; }
+        .nearby-privacy { font-size: 0.72rem; color: var(--muted); line-height: 1.45; margin-top: 0.7rem; }
+        .app-bottom-bar { width: min(calc(100% - 1.3rem), 760px); margin: 0 auto calc(0.65rem + var(--safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25rem; padding: 0.35rem; background: var(--card); border: 1px solid var(--border); border-radius: 999px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12); flex-shrink: 0; }
+        .app-bottom-bar button { border: none; background: transparent; color: var(--foreground); border-radius: 999px; padding: 0.35rem 0.2rem; cursor: pointer; font: inherit; transition: transform 0.15s ease, background-color 0.2s ease; }
+        .app-bottom-bar button:active { transform: scale(0.94); background: var(--background); }
+        .app-bottom-bar span { display: block; font-size: 1.12rem; line-height: 1.15; }
+        .app-bottom-bar small { display: block; font-size: 0.62rem; font-weight: 600; color: var(--muted); margin-top: 0.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        @media (min-width: 560px) { .form-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; } }
     </style>
 </head>
 <body>
@@ -1093,7 +1143,26 @@
                 contact: "Contact",
                 contactText: "For privacy concerns, contact us through the app support channels.",
                 yourRights: "Your Rights",
-                yourRightsText: "Since we collect no data, you have complete control over your information usage at all times."
+                yourRightsText: "Since we collect no data, you have complete control over your information usage at all times.",
+                findRemedies: "Find remedies",
+                showMore: "Show more",
+                showLess: "Show less",
+                homeBtn: "Home",
+                quickPicks: "Quick picks",
+                nearbyCare: "Nearby care",
+                nearbyCareDesc: "Hospitals and clinics around you, on a map. Only if you tap the button and allow location.",
+                useMyLocation: "Use my location",
+                locating: "Finding you… give it a sec ✨",
+                nearbyReady: "Here's what's around you 👇 Tap a link for directions.",
+                locationDenied: "No worries — location is off, so we can't show the map. You can allow it in your browser settings and try again.",
+                locationUnavailable: "Hmm, we couldn't get your location right now. Check your connection and try again.",
+                openGoogleMaps: "Google Maps",
+                openAppleMaps: "Apple Maps",
+                openOsm: "OpenStreetMap",
+                emergencyNote: "Emergency? Call your local emergency number right away (911 in Canada & the US). Don't wait on an app.",
+                nearbyPrivacy: "Your location is never stored by Remedy Chat. It's only used on your device to build this map; map tiles come from OpenStreetMap, and the links above open external map apps only if you tap them.",
+                privacyNearbyTitle: "Nearby Care & Location",
+                privacyNearbyText: "The Nearby care feature only uses your location if you tap its button and grant permission. Your coordinates are not stored by Remedy Chat; they are used on your device to load an OpenStreetMap view (so OpenStreetMap receives the map area), and external map links only open if you tap them."
             },
             ar: {
                 welcomeTitle: "دردشة الأعشاب",
@@ -1105,6 +1174,7 @@
                 notMedicalAdvice: "⚕️ ليس نصيحة طبية",
                 notMedicalAdviceDesc: "استشر متخصصي الرعاية الصحية دائماً للتشخيص والعلاج.",
                 aboutBtn: "معلومات عنا",
+                findRemedies: "ابحث عن العلاجات", showMore: "عرض المزيد", showLess: "عرض أقل", homeBtn: "الرئيسية", nearbyCare: "رعاية قريبة", useMyLocation: "استخدم موقعي", emergencyNote: "حالة طارئة؟ اتصل برقم الطوارئ المحلي فوراً (911 في كندا والولايات المتحدة).",
                 privacyBtn: "الخصوصية",
                 getStarted: "ابدأ الآن →",
                 tradition: "التقليد",
@@ -1163,6 +1233,7 @@
                 notMedicalAdvice: "⚕️ Pas un conseil médical",
                 notMedicalAdviceDesc: "Consultez toujours les professionnels de santé pour le diagnostic et le traitement.",
                 aboutBtn: "À propos",
+                findRemedies: "Trouver des remèdes", showMore: "Voir plus", showLess: "Voir moins", homeBtn: "Accueil", nearbyCare: "Soins à proximité", useMyLocation: "Utiliser ma position", emergencyNote: "Urgence ? Appelez immédiatement votre numéro d'urgence local (911 au Canada et aux États-Unis).",
                 privacyBtn: "Confidentialité",
                 getStarted: "Commencer →",
                 tradition: "Tradition",
@@ -1221,6 +1292,7 @@
                 notMedicalAdvice: "⚕️ No es consejo médico",
                 notMedicalAdviceDesc: "Siempre consulta con profesionales de la salud para diagnóstico y tratamiento.",
                 aboutBtn: "Acerca de",
+                findRemedies: "Buscar remedios", showMore: "Ver más", showLess: "Ver menos", homeBtn: "Inicio", nearbyCare: "Atención cercana", useMyLocation: "Usar mi ubicación", emergencyNote: "¿Emergencia? Llama de inmediato a tu número de emergencia local (911 en Canadá y EE. UU.).",
                 privacyBtn: "Privacidad",
                 getStarted: "Comenzar →",
                 tradition: "Tradición",
@@ -2844,11 +2916,13 @@ ${t('safetyWarning')}`;
                         <div class="welcome-buttons">
                             <button class="welcome-btn" onclick="window.goToAbout()">${t('aboutBtn')}</button>
                             <button class="welcome-btn" onclick="window.goToPrivacy()">${t('privacyBtn')}</button>
+                            <button class="welcome-btn" onclick="window.goToNearby()">📍 ${t('nearbyCare')}</button>
                         </div>
 
                         <button class="welcome-main-btn" onclick="window.goToChat()">
                             ${t('getStarted')}
                         </button>
+                        <p class="welcome-footer">🌿 ${t('disclaimerText')}</p>
                     </div>
                 `;
                 return;
@@ -2926,6 +3000,9 @@ ${t('safetyWarning')}`;
                             <h2>${t('privacyChanges')}</h2>
                             <p>${t('privacyChangesText')}</p>
 
+                            <h2>${t('privacyNearbyTitle')}</h2>
+                            <p>${t('privacyNearbyText')}</p>
+
                             <h2>${t('contact')}</h2>
                             <p>${t('contactText')}</p>
 
@@ -2997,14 +3074,19 @@ ${t('safetyWarning')}`;
                     </div>
                     
                     <div class="chat-messages scrollable" id="messagesContainer" aria-live="polite">
-                        ${appState.messages.map((msg, idx) => `
+                        ${appState.messages.map((msg, idx) => {
+                            const text = renderMessageContent(msg);
+                            const isRemedy = msg.role === 'bot' && msg.type === 'remedy';
+                            const isLong = isRemedy && text.length > 420;
+                            return `
                             <div class="message ${msg.role}">
-                                <div class="message-content ${msg.isWarning ? 'warning' : ''}">
-                                    ${escapeHtml(renderMessageContent(msg))}
-                                    ${msg.role === 'bot' && msg.type === 'remedy' ? `<div><button type="button" class="copy-remedy-btn" onclick="window.copyRemedy(${idx}, this)">📋 Copy summary</button></div>` : ''}
+                                <div class="message-content ${msg.isWarning ? 'warning' : ''} ${isRemedy ? 'remedy-card' : ''}">
+                                    ${isRemedy ? `<div class="remedy-chip">🌿 ${escapeHtml(getTraditionLabel(msg.tradition))} · ${escapeHtml(getConcernLabel(msg.concern))}</div>` : ''}
+                                    <div class="msg-text ${isLong ? 'collapsed' : ''}">${escapeHtml(text)}</div>
+                                    ${isRemedy ? `<div class="msg-actions">${isLong ? `<button type="button" onclick="window.toggleRemedy(this)" aria-expanded="false">${t('showMore')} ⌄</button>` : ''}<button type="button" class="copy-remedy-btn" onclick="window.copyRemedy(${idx}, this)">📋 Copy summary</button></div>` : ''}
                                 </div>
-                            </div>
-                        `).join('')}
+                            </div>`;
+                        }).join('')}
                         ${appState.isTyping ? `
                             <div class="message bot">
                                 <div class="typing-indicator">
@@ -3020,6 +3102,9 @@ ${t('safetyWarning')}`;
                         <div class="chat-form">
                             <form id="remedyForm" onsubmit="handleSubmit(event)">
                                 <div class="form-wrapper">
+                                    <div class="quick-chips" aria-label="${t('quickPicks')}">
+                                        ${[['sleep','😴'],['stress','🌊'],['headache','🤕'],['digestion','🍵'],['anxiety','🫧'],['fatigue','🔋']].map(([c, e]) => `<button type="button" class="quick-chip ${appState.concern === c ? 'active' : ''}" data-concern="${c}" onclick="window.quickConcern('${c}', this)">${e} ${escapeHtml(getConcernLabel(c))}</button>`).join('')}
+                                    </div>
                                     <div class="form-inputs">
                                         <div class="form-group">
                                             <label for="tradition">${t('tradition')} <span class="required-indicator">*</span></label>
@@ -3041,13 +3126,34 @@ ${t('safetyWarning')}`;
                                     
                                     <div class="send-btn-wrapper">
                                         <button type="submit" class="send-btn" aria-label="Find remedies" title="Find remedies" ${appState.isTyping ? 'disabled' : ''}>
-                                            ${appState.isTyping ? '⏳' : '🛎️'}
+                                            ${appState.isTyping ? '⏳' : '✨'}<span>${t('findRemedies')}</span>
                                         </button>
                                     </div>
                                 </div>
                             </form>
                         </div>
                     </div>
+
+                    <section id="nearbyPanel" class="nearby-panel" hidden aria-label="${t('nearbyCare')}">
+                        <div class="nearby-head">
+                            <h2>📍 ${t('nearbyCare')}</h2>
+                            <button type="button" class="nearby-close" onclick="window.toggleNearby(false)" aria-label="Close">✕</button>
+                        </div>
+                        <p class="nearby-desc">${t('nearbyCareDesc')}</p>
+                        <p class="emergency-note">🚨 ${t('emergencyNote')}</p>
+                        <button type="button" class="nearby-btn" onclick="window.findNearbyCare(this)">📍 ${t('useMyLocation')}</button>
+                        <p id="nearbyStatus" class="nearby-status" role="status"></p>
+                        <div id="nearbyMap" class="nearby-map"></div>
+                        <div id="nearbyLinks" class="nearby-links"></div>
+                        <p class="nearby-privacy">🔒 ${t('nearbyPrivacy')}</p>
+                    </section>
+
+                    <nav class="app-bottom-bar" aria-label="App">
+                        <button type="button" onclick="window.goToWelcome()"><span>🏠</span><small>${t('homeBtn')}</small></button>
+                        <button type="button" onclick="window.toggleNearby(true)"><span>📍</span><small>${t('nearbyCare')}</small></button>
+                        <button type="button" onclick="window.goToAbout()"><span>💚</span><small>${t('aboutBtn')}</small></button>
+                        <button type="button" onclick="window.goToPrivacy()"><span>🔒</span><small>${t('privacyBtn')}</small></button>
+                    </nav>
                 </div>
             `;
             
@@ -3188,6 +3294,76 @@ ${t('safetyWarning')}`;
             });
         }
 
+
+        // Expand/collapse a long remedy card in place (no re-render, no scroll jump)
+        function toggleRemedy(button) {
+            const card = button.closest('.message-content');
+            const text = card ? card.querySelector('.msg-text') : null;
+            if (!text) return;
+            const collapsed = text.classList.toggle('collapsed');
+            button.textContent = collapsed ? t('showMore') + ' ⌄' : t('showLess') + ' ⌃';
+            button.setAttribute('aria-expanded', String(!collapsed));
+        }
+
+        // Quick-pick chips set the concern without hunting through the dropdown
+        function quickConcern(concern, chip) {
+            appState.concern = concern;
+            const select = document.getElementById('concern');
+            if (select) select.value = concern;
+            document.querySelectorAll('.quick-chip').forEach(c => c.classList.toggle('active', c === chip));
+            const tradition = document.getElementById('tradition');
+            if (tradition && !appState.tradition) tradition.focus();
+        }
+
+        function goToNearby() {
+            goToChat();
+            setTimeout(() => toggleNearby(true), 60);
+        }
+
+        function toggleNearby(open) {
+            const panel = document.getElementById('nearbyPanel');
+            if (!panel) return;
+            panel.hidden = !open;
+            if (open) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Nearby care: location is requested ONLY on tap, never stored.
+        // Coordinates are used on-device to build an OpenStreetMap embed and
+        // external map links that open only if the user taps them.
+        function findNearbyCare(button) {
+            const status = document.getElementById('nearbyStatus');
+            const mapBox = document.getElementById('nearbyMap');
+            const linksBox = document.getElementById('nearbyLinks');
+            if (!status || !mapBox || !linksBox) return;
+            if (!navigator.geolocation) {
+                status.textContent = t('locationUnavailable');
+                return;
+            }
+            if (button) button.disabled = true;
+            status.textContent = t('locating');
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    if (button) button.disabled = false;
+                    const lat = pos.coords.latitude;
+                    const lon = pos.coords.longitude;
+                    const dLat = 0.045, dLon = 0.06;
+                    const bbox = [lon - dLon, lat - dLat, lon + dLon, lat + dLat].join(',');
+                    const embed = 'https://www.openstreetmap.org/export/embed.html?bbox=' + encodeURIComponent(bbox) + '&layer=mapnik&marker=' + lat + ',' + lon;
+                    mapBox.innerHTML = '<iframe title="Map of nearby care" loading="lazy" src="' + embed + '"></iframe>';
+                    linksBox.innerHTML =
+                        '<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/hospital/@' + lat + ',' + lon + ',14z">🗺️ ' + t('openGoogleMaps') + '</a>' +
+                        '<a target="_blank" rel="noopener" href="https://maps.apple.com/?q=hospital&ll=' + lat + ',' + lon + '">🍎 ' + t('openAppleMaps') + '</a>' +
+                        '<a target="_blank" rel="noopener" href="https://www.openstreetmap.org/search?query=' + encodeURIComponent('hospital near ' + lat + ',' + lon) + '">🌍 ' + t('openOsm') + '</a>';
+                    status.textContent = t('nearbyReady');
+                },
+                (err) => {
+                    if (button) button.disabled = false;
+                    status.textContent = (err && err.code === 1) ? t('locationDenied') : t('locationUnavailable');
+                },
+                { timeout: 10000, maximumAge: 60000 }
+            );
+        }
+
         // Expose functions globally
         window.toggleTheme = toggleTheme;
         window.changeColor = changeColor;
@@ -3201,6 +3377,11 @@ ${t('safetyWarning')}`;
         window.goToAbout = goToAbout;
         window.goToPrivacy = goToPrivacy;
         window.goToWelcome = goToWelcome;
+        window.toggleRemedy = toggleRemedy;
+        window.quickConcern = quickConcern;
+        window.goToNearby = goToNearby;
+        window.toggleNearby = toggleNearby;
+        window.findNearbyCare = findNearbyCare;
     </script>
 </body>
 </html>
